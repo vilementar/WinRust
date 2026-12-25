@@ -244,7 +244,10 @@ mod tests {
         assert_eq!(Lang::Tr.next(), Lang::ZhTw);
         assert_eq!(Lang::ZhTw.next(), Lang::Ko);
         assert_eq!(Lang::Ko.next(), Lang::Uk);
-        assert_eq!(Lang::Uk.next(), Lang::En);
+        assert_eq!(Lang::Uk.next(), Lang::Pl);
+        assert_eq!(Lang::Pl.next(), Lang::En);
+        assert_eq!(Lang::parse("pl-PL"), Lang::Pl);
+        assert_eq!(Lang::parse("pl"), Lang::Pl);
         assert_eq!(Lang::parse("uk-UA"), Lang::Uk);
         assert_eq!(Lang::parse("uk"), Lang::Uk);
         assert_eq!(Lang::parse("ko-KR"), Lang::Ko);

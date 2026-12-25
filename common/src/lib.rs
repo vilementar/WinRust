@@ -169,7 +169,7 @@ macro_rules! t {
         #[allow(clippy::never_loop)]
         'text: loop {
             $( if l == $crate::__lang!($k) { break 'text $v; } )*
-            break 'text if l == $crate::Lang::Ru { $ru } else { $en };
+            break 'text if l == $crate::Lang::Ru { $ru } else if l == $crate::Lang::Pl { $crate::tables::pl_text($en).unwrap_or($en) } else { $en };
         }
     }};
 }
@@ -217,6 +217,7 @@ macro_rules! __lang {
     (de) => { $crate::Lang::De };
     (es) => { $crate::Lang::Es };
     (uk) => { $crate::Lang::Uk };
+    (pl) => { $crate::Lang::Pl };
 }
 
 #[cfg(test)]

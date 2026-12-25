@@ -41,6 +41,11 @@ pub(crate) fn items_text(k: usize) -> String {
             (2..=4, x) if !(12..=14).contains(&x) => format!("{k} об'єкти"),
             _ => format!("{k} об'єктів"),
         },
+        Lang::Pl => match (k, k % 10, k % 100) {
+            (1, _, _) => format!("{k} element"),
+            (_, 2..=4, x) if !(12..=14).contains(&x) => format!("{k} elementy"),
+            _ => format!("{k} elementów"),
+        },
         Lang::Ja => format!("{k} 個の項目"),
         Lang::Pt => format!("{k} ite{}", if k == 1 { "m" } else { "ns" }),
         Lang::Zh => format!("{k} 个项目"),
